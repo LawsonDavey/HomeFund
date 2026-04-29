@@ -2,7 +2,7 @@
   "name": "HomeFund",
   "short_name": "HomeFund",
   "description": "Personal home deposit tracker",
-  "start_url": "/",
+  "start_url": "/HomeFund/",
   "display": "standalone",
   "background_color": "#0a0a0f",
   "theme_color": "#0a0a0f",
