@@ -1,4 +1,4 @@
-const VERSION = 'v10';
+const VERSION = 'v14';
 const CACHE = 'homefund-' + VERSION;
 const ASSETS = ['/HomeFund/', '/HomeFund/index.html', '/HomeFund/styles.css', '/HomeFund/app.js'];
 

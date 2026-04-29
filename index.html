@@ -6,547 +6,419 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="HomeFund">
-  <meta name="theme-color" content="#0a0a0f">
+  <meta name="theme-color" content="#0d0f14">
   <link rel="manifest" href="manifest.json">
   <title>HomeFund</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-  <!-- APP SHELL -->
   <div id="app">
 
     <!-- HEADER -->
     <header id="app-header">
-      <span id="header-title">Overview</span>
-      <button id="refresh-btn" class="icon-btn" aria-label="Refresh prices" style="display:none">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M3 12a9 9 0 0 1 15-6.7L21 8"/>
-          <path d="M21 3v5h-5"/>
-          <path d="M21 12a9 9 0 0 1-15 6.7L3 16"/>
-          <path d="M3 21v-5h5"/>
-        </svg>
-      </button>
+      <span id="header-title">This Fortnight</span>
     </header>
 
     <!-- VIEWS -->
     <main id="main-content">
 
-      <!-- DASHBOARD -->
-      <section id="view-dashboard" class="view active">
+      <!-- ====================================================
+           PAGE 1: THIS FORTNIGHT
+           ==================================================== -->
+      <section id="view-fortnight" class="view active">
         <div class="section-stack">
 
-          <div class="card">
-            <div class="card-label">Net Worth</div>
-            <div class="card-value" id="dash-net-worth">NZD 0</div>
-          </div>
-
-          <div class="card-row">
-            <div class="card card-half">
-              <div class="card-label">Income YTD</div>
-              <div class="card-value card-value--md" id="dash-income-ytd">NZD 0</div>
+          <!-- Current account balances — tile grid -->
+          <div class="card card--hero" id="fn-current-balances" style="display:none">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+              <span class="card-label" style="margin-bottom:0">Account Balances</span>
+              <span style="font-size:11px;color:var(--text-muted)" id="fn-bal-date"></span>
             </div>
-            <div class="card card-half">
-              <div class="card-label">Projected Annual</div>
-              <div class="card-value card-value--md" id="dash-income-proj">NZD 0</div>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="card-label-row">
-              <span class="card-label">Home Deposit Goal</span>
-              <span class="card-label accent" id="dash-deposit-pct">0%</span>
-            </div>
-            <div class="progress-bar-track">
-              <div class="progress-bar-fill" id="dash-deposit-bar" style="width:0%"></div>
-            </div>
-            <div class="progress-meta">
-              <span id="dash-deposit-saved">NZD 0 saved</span>
-              <span id="dash-deposit-goal">of NZD 0</span>
-            </div>
-            <div class="deposit-eta" id="dash-deposit-eta" style="display:none">
-              <span class="deposit-eta-label">Est. completion</span>
-              <span class="deposit-eta-date" id="dash-deposit-eta-date">—</span>
-            </div>
-          </div>
-
-          <div class="card-row">
-            <div class="card card-third">
-              <div class="card-label">Shares</div>
-              <div class="card-value card-value--sm" id="dash-shares">NZD 0</div>
-            </div>
-            <div class="card card-third">
-              <div class="card-label">KiwiSaver</div>
-              <div class="card-value card-value--sm" id="dash-kiwisaver">NZD 0</div>
-            </div>
-            <div class="card card-third">
-              <div class="card-label">Savings</div>
-              <div class="card-value card-value--sm" id="dash-savings">NZD 0</div>
-            </div>
-          </div>
-
-          <!-- THIS WEEK ACTION CARD -->
-          <div class="card" id="this-week-card" style="display:none">
-            <div class="card-label-row" style="margin-bottom:16px">
-              <span class="card-label">This Pay — Send To</span>
-              <span class="card-label" id="this-week-pay-label" style="color:var(--text-dim)"></span>
-            </div>
-            <div class="action-row" id="action-sharesies">
-              <div class="action-left">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>
-                  <polyline points="16 7 22 7 22 13"/>
-                </svg>
-                <span class="action-label">Sharesies</span>
-              </div>
-              <span class="action-amount" id="action-amount-shares">NZD 0</span>
-            </div>
-            <div class="action-row" id="action-kiwisaver-payroll">
-              <div class="action-left">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
-                </svg>
-                <span class="action-label">KiwiSaver (payroll)</span>
-              </div>
-              <span class="action-amount" id="action-amount-ks-payroll">NZD 0</span>
-            </div>
-            <div class="action-row" id="action-kiwisaver-topup">
-              <div class="action-left">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
-                </svg>
-                <span class="action-label">KiwiSaver (voluntary top-up)</span>
-              </div>
-              <span class="action-amount" id="action-amount-ks-topup">NZD 0</span>
-            </div>
-            <div class="action-row" id="action-bank">
-              <div class="action-left">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="2" y="7" width="20" height="14" rx="2"/>
-                  <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
-                </svg>
-                <span class="action-label" id="action-bank-label">Bank Savings</span>
-              </div>
-              <span class="action-amount" id="action-amount-bank">NZD 0</span>
-            </div>
-            <div class="action-track-row" id="action-track-row">
-              <span class="action-track-text" id="action-track-text"></span>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="card-label" style="margin-bottom:16px">Wealth Projection</div>
-            <div class="chart-wrap">
-              <canvas id="projection-chart"></canvas>
-            </div>
-            <div class="chart-legend">
-              <div class="legend-item">
-                <div class="legend-dot" style="background:#4ade80"></div>
-                <span>Current strategy (shares + KiwiSaver)</span>
-              </div>
-              <div class="legend-item">
-                <div class="legend-dot" style="background:#3b82f6"></div>
-                <span>High-interest savings (5% p.a.)</span>
-              </div>
-              <div class="legend-item">
-                <div class="legend-dot" style="background:#52576b"></div>
-                <span>No investment (cash only)</span>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </section>
-
-      <!-- SHARES -->
-      <section id="view-shares" class="view">
-        <div class="section-stack">
-
-          <div class="card">
-            <div class="card-label">Portfolio Value</div>
-            <div class="card-value" id="shares-total">NZD 0</div>
-            <div class="card-sub" id="shares-last-updated">Not yet refreshed</div>
-          </div>
-
-          <div class="card">
-            <div class="card-label" style="margin-bottom:12px">Add Holding</div>
-
-            <div class="tab-bar" id="share-mode-tabs">
-              <button class="tab active" data-share-mode="live">Live Price</button>
-              <button class="tab" data-share-mode="manual">Manual Value</button>
-            </div>
-
-            <!-- Live ticker mode -->
-            <div id="share-mode-live" style="margin-top:14px">
-              <div class="input-group">
-                <label class="input-label">Exchange</label>
-                <select id="share-exchange" class="input">
-                  <option value="US">US (NYSE / NASDAQ) — USD</option>
-                  <option value="ASX">ASX — AUD</option>
-                  <option value="NZX">NZX — NZD</option>
-                </select>
-              </div>
-              <div class="form-row" style="margin-top:12px">
-                <div class="input-group" style="flex:1">
-                  <label class="input-label">Ticker</label>
-                  <input type="text" id="share-ticker" placeholder="AAPL" class="input" autocapitalize="characters" autocomplete="off">
+            <div class="balance-grid">
+              <div class="balance-tile">
+                <div class="balance-tile-icon balance-tile-icon--green">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>
+                  </svg>
                 </div>
-                <div class="input-group" style="flex:1">
-                  <label class="input-label">Shares</label>
-                  <input type="number" id="share-qty" placeholder="10" class="input" step="any" min="0">
+                <div class="balance-tile-label">Sharesies</div>
+                <div class="balance-tile-amount" id="fn-bal-sharesies">$0</div>
+              </div>
+              <div class="balance-tile">
+                <div class="balance-tile-icon balance-tile-icon--blue">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+                  </svg>
+                </div>
+                <div class="balance-tile-label">KiwiSaver</div>
+                <div class="balance-tile-amount" id="fn-bal-kiwisaver">$0</div>
+              </div>
+              <div class="balance-tile">
+                <div class="balance-tile-icon balance-tile-icon--amber">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+                  </svg>
+                </div>
+                <div class="balance-tile-label">Term Deposit</div>
+                <div class="balance-tile-amount" id="fn-bal-term">$0</div>
+              </div>
+              <div class="balance-tile balance-tile--wide" style="background:var(--accent-glow);border-color:rgba(52,211,153,0.2)">
+                <div style="display:flex;align-items:center;justify-content:space-between">
+                  <div>
+                    <div class="balance-tile-label" style="color:var(--accent)">Total Saved</div>
+                    <div class="balance-tile-amount" style="color:var(--accent);font-size:22px" id="fn-bal-total">$0</div>
+                  </div>
+                  <div class="balance-tile-icon balance-tile-icon--total">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+                    </svg>
+                  </div>
                 </div>
               </div>
-              <button class="btn btn-primary" id="add-share-btn" style="margin-top:16px">Add Holding</button>
-            </div>
-
-            <!-- Manual value mode -->
-            <div id="share-mode-manual" style="margin-top:14px;display:none">
-              <div class="input-group">
-                <label class="input-label">Label</label>
-                <input type="text" id="manual-label" placeholder="Sharesies Portfolio" class="input" autocomplete="off">
-              </div>
-              <div class="input-group" style="margin-top:12px">
-                <label class="input-label">Current Value (NZD)</label>
-                <input type="number" id="manual-value" placeholder="4250.00" class="input" step="0.01" min="0">
-              </div>
-              <button class="btn btn-primary" id="add-manual-btn" style="margin-top:16px">Add Holding</button>
             </div>
           </div>
 
-          <div id="shares-list-container">
-            <div class="empty-state" id="shares-empty">No holdings yet. Add your first position above.</div>
-            <div id="shares-list"></div>
-          </div>
-
-          <div class="card" id="fx-rate-card" style="display:none">
-            <div class="card-label">USD/NZD Rate</div>
-            <div class="card-sub" id="fx-rate-display">Loading...</div>
-            <div class="card-sub muted" id="fx-rate-source" style="margin-top:4px">Auto-fetched on refresh</div>
-          </div>
-
-        </div>
-      </section>
-
-      <!-- INCOME -->
-      <section id="view-income" class="view">
-        <div class="section-stack">
-
-          <div class="card-row">
-            <div class="card card-half">
-              <div class="card-label">Total Income YTD</div>
-              <div class="card-value card-value--md" id="income-total">NZD 0</div>
-            </div>
-            <div class="card card-half">
-              <div class="card-label">Projected Annual</div>
-              <div class="card-value card-value--md" id="income-projected">NZD 0</div>
+          <div class="card" id="fn-no-balances" style="display:block">
+            <div style="display:flex;align-items:center;gap:12px">
+              <div style="width:36px;height:36px;background:var(--surface-raised);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--text-muted);flex-shrink:0">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                </svg>
+              </div>
+              <div>
+                <div style="font-size:14px;font-weight:600;color:var(--text);margin-bottom:2px">No balances yet</div>
+                <div style="font-size:13px;color:var(--text-muted)">Enter your current account balances below to get started.</div>
+              </div>
             </div>
           </div>
 
-          <!-- Tabs -->
-          <div class="tab-bar">
-            <button class="tab active" data-tab="employment">Employment</button>
-            <button class="tab" data-tab="side">Side Income</button>
+          <!-- SEND THIS FORTNIGHT -->
+          <div class="card" id="fn-action-card" style="display:none">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
+              <span style="font-size:16px;font-weight:700;color:var(--text)">Send This Fortnight</span>
+            </div>
+            <div style="font-size:13px;color:var(--text-muted);margin-bottom:14px" id="fn-action-pay"></div>
+
+            <div class="action-row" id="fn-row-sharesies">
+              <div class="action-left">
+                <div class="action-icon action-icon--green">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>
+                  </svg>
+                </div>
+                <div class="action-text">
+                  <span class="action-label">Sharesies</span>
+                  <span class="action-sublabel">Invest in shares</span>
+                </div>
+              </div>
+              <span class="action-amount" id="fn-send-sharesies">$0</span>
+            </div>
+
+            <div class="action-row" id="fn-row-ks-voluntary">
+              <div class="action-left">
+                <div class="action-icon action-icon--blue">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+                  </svg>
+                </div>
+                <div class="action-text">
+                  <span class="action-label">KiwiSaver</span>
+                  <span class="action-sublabel">Voluntary top-up</span>
+                </div>
+              </div>
+              <span class="action-amount" id="fn-send-ks-voluntary">$0</span>
+            </div>
+
+            <div class="action-row" id="fn-row-term">
+              <div class="action-left">
+                <div class="action-icon action-icon--amber">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+                  </svg>
+                </div>
+                <div class="action-text">
+                  <span class="action-label">BNZ Term Deposit</span>
+                  <span class="action-sublabel">Capital-safe savings</span>
+                </div>
+              </div>
+              <span class="action-amount" id="fn-send-term">$0</span>
+            </div>
+
+            <div class="action-row" id="fn-row-ks-payroll" style="opacity:0.55">
+              <div class="action-left">
+                <div class="action-icon action-icon--dim">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                  </svg>
+                </div>
+                <div class="action-text">
+                  <span class="action-label" style="color:var(--text-secondary)">KiwiSaver payroll</span>
+                  <span class="action-sublabel">Auto-deducted by employer</span>
+                </div>
+              </div>
+              <span class="action-amount action-amount--dim" id="fn-send-ks-payroll">$0</span>
+            </div>
+
+            <div class="action-row" style="opacity:0.45">
+              <div class="action-left">
+                <div class="action-icon action-icon--dim">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+                  </svg>
+                </div>
+                <div class="action-text">
+                  <span class="action-label" style="color:var(--text-secondary)">Spending</span>
+                  <span class="action-sublabel" id="fn-spending-pct">Remainder</span>
+                </div>
+              </div>
+              <span class="action-amount action-amount--dim" id="fn-send-spending">$0</span>
+            </div>
+
+            <div class="action-track-row" id="fn-track-row" style="display:none">
+              <span class="action-track-text" id="fn-track-text"></span>
+            </div>
           </div>
 
-          <!-- Employment tab -->
-          <div id="tab-employment" class="tab-content active">
-            <div class="card">
-              <div class="card-label" style="margin-bottom:16px">Log Weekly Pay</div>
-              <div class="input-group">
-                <label class="input-label">Gross Weekly Pay (NZD)</label>
-                <input type="number" id="emp-pay" placeholder="1500.00" class="input" step="0.01" min="0">
+          <div class="card" id="fn-no-pay">
+            <div style="display:flex;align-items:center;gap:12px">
+              <div style="width:36px;height:36px;background:var(--surface-raised);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--text-muted);flex-shrink:0">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                </svg>
               </div>
-              <div class="input-group" style="margin-top:12px">
-                <label class="input-label">Date Received</label>
-                <input type="date" id="emp-date" class="input">
+              <div>
+                <div style="font-size:14px;font-weight:600;color:var(--text);margin-bottom:2px">No pay logged</div>
+                <div style="font-size:13px;color:var(--text-muted)">Log your fortnightly pay below to see your split.</div>
               </div>
-              <button class="btn btn-primary" id="log-pay-btn" style="margin-top:16px">Log Pay</button>
-            </div>
-
-            <div class="card" style="margin-top:0">
-              <div class="card-label" style="margin-bottom:12px">Pay History</div>
-              <div class="empty-state" id="emp-empty">No pay logged yet.</div>
-              <div id="emp-list"></div>
             </div>
           </div>
 
-          <!-- Side income tab -->
-          <div id="tab-side" class="tab-content">
-            <div class="card">
-              <div class="card-label" style="margin-bottom:16px">Log Side Income</div>
-              <div class="input-group">
-                <label class="input-label">Description</label>
-                <input type="text" id="side-desc" placeholder="Freelance project" class="input">
-              </div>
-              <div class="input-group" style="margin-top:12px">
-                <label class="input-label">Amount (NZD)</label>
-                <input type="number" id="side-amount" placeholder="500.00" class="input" step="0.01" min="0">
-              </div>
-              <div class="input-group" style="margin-top:12px">
-                <label class="input-label">Date</label>
-                <input type="date" id="side-date" class="input">
-              </div>
-              <button class="btn btn-primary" id="log-side-btn" style="margin-top:16px">Log Income</button>
-            </div>
-
-            <div class="card" style="margin-top:0">
-              <div class="card-label" style="margin-bottom:12px">Side Income History</div>
-              <div id="side-total-row" class="history-total-row" style="display:none">
-                <span class="card-label">Total</span>
-                <span class="mono accent" id="side-total">NZD 0</span>
-              </div>
-              <div class="empty-state" id="side-empty">No side income logged yet.</div>
-              <div id="side-list"></div>
-            </div>
-          </div>
-
-        </div>
-      </section>
-
-      <!-- KIWISAVER -->
-      <section id="view-kiwisaver" class="view">
-        <div class="section-stack">
-
+          <!-- LOG PAY -->
           <div class="card">
-            <div class="card-label">Current Balance</div>
-            <div class="card-value" id="ks-balance-display">NZD 0</div>
-            <div class="card-sub muted" id="ks-proj-label">Projected year-end: <span id="ks-projected">NZD 0</span></div>
-          </div>
-
-          <div class="card">
-            <div class="card-label" style="margin-bottom:16px">KiwiSaver Settings</div>
+            <div style="font-size:16px;font-weight:700;color:var(--text);margin-bottom:16px">Log Fortnightly Pay</div>
             <div class="input-group">
-              <label class="input-label">Current Balance (NZD)</label>
-              <input type="number" id="ks-balance-input" placeholder="12000.00" class="input" step="0.01" min="0">
+              <label class="input-label">Gross Pay (NZD)</label>
+              <input type="number" id="fn-pay-amount" placeholder="3200.00" class="input" step="0.01" min="0">
             </div>
-            <div class="form-row" style="margin-top:12px">
-              <div class="input-group" style="flex:1">
-                <label class="input-label">Your Contribution %</label>
-                <input type="number" id="ks-employee-pct" placeholder="3" class="input" min="0" max="100">
-              </div>
-              <div class="input-group" style="flex:1">
-                <label class="input-label">Employer Contribution %</label>
-                <input type="number" id="ks-employer-pct" placeholder="3" class="input" min="0" max="100">
-              </div>
+            <div class="input-group">
+              <label class="input-label">Pay Date</label>
+              <input type="date" id="fn-pay-date" class="input">
             </div>
-            <div class="input-group" style="margin-top:12px">
-              <label class="input-label">First Home Withdrawal Estimate (NZD)</label>
-              <input type="number" id="ks-withdrawal" placeholder="20000.00" class="input" step="0.01" min="0">
-            </div>
-            <button class="btn btn-primary" id="ks-save-btn" style="margin-top:16px">Save Settings</button>
+            <button class="btn btn-primary" id="log-pay-btn" style="margin-top:16px">Log Pay</button>
           </div>
 
+          <!-- MANUAL BALANCE OVERRIDE -->
           <div class="card">
-            <div class="card-label" style="margin-bottom:12px">Contribution History</div>
-            <div class="card-sub muted" style="margin-bottom:8px">Auto-calculated from logged pay</div>
-            <div id="ks-contrib-row" class="history-total-row" style="display:none">
-              <span class="card-label">Contributions YTD</span>
-              <span class="mono accent" id="ks-contrib-total">NZD 0</span>
+            <div style="font-size:16px;font-weight:700;color:var(--text);margin-bottom:4px">Override a Balance</div>
+            <div style="font-size:13px;color:var(--text-muted);margin-bottom:16px">If an account balance isn't matching reality (e.g. market movement in Sharesies, or KiwiSaver grew on its own), enter the real figure here to correct it. Leave any field blank to leave that account unchanged.</div>
+            <div class="input-group">
+              <label class="input-label">Sharesies — set to (NZD)</label>
+              <input type="number" id="fn-sharesies" class="input" step="0.01" min="0" placeholder="e.g. 4850.00">
             </div>
-            <div class="empty-state" id="ks-empty">No contributions yet. Log a pay entry in Income to start.</div>
-            <div id="ks-list"></div>
-          </div>
-
-          <div class="card" id="ks-withdrawal-card" style="display:none">
-            <div class="card-label">First Home Withdrawal</div>
-            <div class="card-value card-value--md accent" id="ks-withdrawal-display">NZD 0</div>
-            <div class="card-sub muted">Estimated amount available to withdraw</div>
+            <div class="input-group">
+              <label class="input-label">KiwiSaver — set to (NZD)</label>
+              <input type="number" id="fn-kiwisaver" class="input" step="0.01" min="0" placeholder="e.g. 19200.00">
+            </div>
+            <div class="input-group">
+              <label class="input-label">BNZ Term Deposit — set to (NZD)</label>
+              <input type="number" id="fn-term-deposit" class="input" step="0.01" min="0" placeholder="e.g. 12500.00">
+            </div>
+            <div class="input-group">
+              <label class="input-label">Date of correction</label>
+              <input type="date" id="fn-balance-date" class="input">
+            </div>
+            <button class="btn btn-secondary" id="log-balance-btn" style="margin-top:16px">Apply Override</button>
           </div>
 
         </div>
       </section>
 
-      <!-- SETTINGS -->
+      <!-- ====================================================
+           PAGE 2: HOME GOAL
+           ==================================================== -->
+      <section id="view-goal" class="view">
+        <div class="section-stack">
+
+          <!-- Progress hero -->
+          <div class="card card--hero">
+            <div class="card-label" style="margin-bottom:10px">Home Deposit Progress</div>
+            <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:2px">
+              <div class="goal-amount" id="goal-saved">$0</div>
+              <div class="goal-pct-badge" id="goal-deposit-pct">0%</div>
+            </div>
+            <div style="font-size:13px;color:var(--text-muted);margin-bottom:12px">saved of <span id="goal-target" style="color:var(--text-secondary)">$0</span> target</div>
+            <div class="progress-bar-track">
+              <div class="progress-bar-fill" id="goal-deposit-bar" style="width:0%"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-muted);margin-top:4px">
+              <span>Still needed: <span style="color:var(--text-secondary)" id="goal-needed-total">$0</span></span>
+            </div>
+            <div class="deposit-eta" id="goal-eta" style="display:none">
+              <span class="deposit-eta-label">Est. completion</span>
+              <span class="deposit-eta-date" id="goal-eta-date">—</span>
+            </div>
+          </div>
+
+          <!-- Account breakdown -->
+          <div class="card">
+            <div style="font-size:16px;font-weight:700;color:var(--text);margin-bottom:14px">Accounts</div>
+            <div class="stat-row">
+              <div class="action-left" style="gap:10px">
+                <div class="action-icon action-icon--green">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>
+                  </svg>
+                </div>
+                <div class="stat-label-group">
+                  <span class="stat-label">Sharesies</span>
+                  <span class="stat-sub">Long-term growth</span>
+                </div>
+              </div>
+              <span class="mono" id="goal-sharesies">$0.00</span>
+            </div>
+            <div class="stat-row">
+              <div class="action-left" style="gap:10px">
+                <div class="action-icon action-icon--blue">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+                  </svg>
+                </div>
+                <div class="stat-label-group">
+                  <span class="stat-label">KiwiSaver</span>
+                  <span class="stat-sub">First home withdrawal</span>
+                </div>
+              </div>
+              <span class="mono" id="goal-kiwisaver">$0.00</span>
+            </div>
+            <div class="stat-row">
+              <div class="action-left" style="gap:10px">
+                <div class="action-icon action-icon--amber">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+                  </svg>
+                </div>
+                <div class="stat-label-group">
+                  <span class="stat-label">BNZ Term Deposit</span>
+                  <span class="stat-sub">Capital-safe savings</span>
+                </div>
+              </div>
+              <span class="mono" id="goal-term">$0.00</span>
+            </div>
+          </div>
+
+          <!-- Goal numbers -->
+          <div class="card">
+            <div style="font-size:16px;font-weight:700;color:var(--text);margin-bottom:14px">Goal Details</div>
+            <div class="stat-row">
+              <span class="stat-label">Target home price</span>
+              <span class="mono" id="goal-price-display">—</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-label">Deposit required</span>
+              <span class="mono" id="goal-depositpct-display">—</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-label">Target year</span>
+              <span class="mono" id="goal-year-display">—</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-label" style="color:var(--text)">Need to save</span>
+              <span class="mono accent" id="goal-per-fortnight">—</span>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ====================================================
+           PAGE 3: HISTORY
+           ==================================================== -->
+      <section id="view-history" class="view">
+        <div class="section-stack">
+
+          <div class="card">
+            <div style="font-size:16px;font-weight:700;color:var(--text);margin-bottom:4px">Pay History</div>
+            <div style="font-size:13px;color:var(--text-muted);margin-bottom:14px">Each entry shows what was added to each account. Delete to reverse.</div>
+            <div class="empty-state" id="hist-pay-empty">No pay logged yet.</div>
+            <div id="hist-pay-list"></div>
+          </div>
+
+          <div class="card">
+            <div style="font-size:16px;font-weight:700;color:var(--text);margin-bottom:4px">Manual Overrides</div>
+            <div style="font-size:13px;color:var(--text-muted);margin-bottom:14px">Balance corrections you've applied manually.</div>
+            <div class="empty-state" id="hist-corr-empty">No overrides yet.</div>
+            <div id="hist-corr-list"></div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ====================================================
+           PAGE 4: SETTINGS
+           ==================================================== -->
       <section id="view-settings" class="view">
         <div class="section-stack">
 
-          <!-- INCOME ALLOCATION -->
           <div class="card">
-            <div class="card-label" style="margin-bottom:4px">Income Allocation</div>
-            <div class="card-sub muted" style="margin-bottom:20px">How each pay cheque is divided</div>
-
-            <div class="alloc-block">
-              <div class="slider-row">
-                <label class="input-label">Shares Portfolio</label>
-                <span class="slider-value" id="slider-shares-val">20%</span>
-              </div>
-              <input type="range" class="slider" id="slider-shares" min="0" max="100" value="20">
-              <div class="alloc-sub" id="alloc-shares-nzd">NZD 0 / week</div>
-            </div>
-
-            <div class="alloc-block">
-              <div class="slider-row">
-                <label class="input-label">Home Savings</label>
-                <span class="slider-value" id="slider-home-val">20%</span>
-              </div>
-              <input type="range" class="slider" id="slider-home" min="0" max="100" value="20">
-              <div class="alloc-sub" id="alloc-home-nzd">NZD 0 / week</div>
-              <!-- Home savings breakdown -->
-              <div class="alloc-split-row">
-                <div class="alloc-split-item">
-                  <div class="alloc-split-label">KiwiSaver top-up</div>
-                  <div class="alloc-split-value" id="alloc-ks-topup">NZD 0</div>
-                </div>
-                <div class="alloc-split-divider"></div>
-                <div class="alloc-split-item">
-                  <div class="alloc-split-label">High-interest savings</div>
-                  <div class="alloc-split-value" id="alloc-bank-save">NZD 0</div>
-                </div>
-              </div>
-            </div>
-
-            <div class="alloc-block alloc-block--spending">
-              <div class="slider-row">
-                <label class="input-label" style="color:var(--text-muted)">Spending (remainder)</label>
-                <span class="slider-value" style="color:var(--text-dim)" id="slider-spending-val">60%</span>
-              </div>
-              <div class="progress-bar-track" style="margin-top:8px">
-                <div class="progress-bar-fill" id="spending-bar" style="width:60%;background:var(--surface-raised)"></div>
-              </div>
-              <div class="alloc-sub" id="alloc-spending-nzd">NZD 0 / week</div>
-            </div>
-
-            <button class="btn btn-primary" id="sliders-save-btn" style="margin-top:20px">Save Allocation</button>
-          </div>
-
-          <!-- ALLOCATION BREAKDOWN (live weekly) -->
-          <div class="card" id="alloc-breakdown-card" style="display:none">
-            <div class="card-label" style="margin-bottom:16px">Weekly Breakdown</div>
-            <div class="stat-row">
-              <span class="card-label">Avg Weekly Pay</span>
-              <span class="mono" id="alloc-weekly-pay">NZD 0</span>
-            </div>
-            <div class="stat-row">
-              <span class="card-label">To Shares</span>
-              <span class="mono accent" id="alloc-to-shares">NZD 0</span>
-            </div>
-            <div class="stat-row">
-              <span class="card-label">To Home Savings</span>
-              <span class="mono accent" id="alloc-to-home">NZD 0</span>
-            </div>
-            <div class="stat-row" style="padding-left:16px">
-              <span class="card-label">— KiwiSaver top-up</span>
-              <span class="mono" id="alloc-to-ks">NZD 0</span>
-            </div>
-            <div class="stat-row" style="padding-left:16px">
-              <span class="card-label">— Bank savings</span>
-              <span class="mono" id="alloc-to-bank">NZD 0</span>
-            </div>
-            <div class="stat-row">
-              <span class="card-label">Spending</span>
-              <span class="mono" id="alloc-to-spend">NZD 0</span>
-            </div>
-          </div>
-
-          <!-- HOME SAVINGS ACCOUNT -->
-          <div class="card">
-            <div class="card-label" style="margin-bottom:4px">High-Interest Savings</div>
-            <div class="card-sub muted" style="margin-bottom:16px">Your dedicated home deposit savings account</div>
-            <div class="input-group">
-              <label class="input-label">Account Name</label>
-              <input type="text" id="bank-acct-name" placeholder="Kiwibank Notice Saver" class="input" autocomplete="off">
-            </div>
-            <div class="input-group" style="margin-top:12px">
-              <label class="input-label">Current Balance (NZD)</label>
-              <input type="number" id="bank-balance" placeholder="5000.00" class="input" step="0.01" min="0">
-            </div>
-            <div class="input-group" style="margin-top:12px">
-              <label class="input-label">Interest Rate (% p.a.)</label>
-              <input type="number" id="bank-rate" placeholder="5.00" class="input" step="0.01" min="0" max="20">
-            </div>
-            <button class="btn btn-primary" id="bank-save-btn" style="margin-top:16px">Save Account</button>
-          </div>
-
-          <!-- HOME PURCHASE GOAL -->
-          <div class="card">
-            <div class="card-label" style="margin-bottom:16px">Home Purchase Goal</div>
+            <div style="font-size:16px;font-weight:700;color:var(--text);margin-bottom:16px">Home Purchase Goal</div>
             <div class="input-group">
               <label class="input-label">Target Home Price (NZD)</label>
               <input type="number" id="set-home-price" placeholder="750000" class="input" step="1000" min="0">
             </div>
-            <div class="input-group" style="margin-top:12px">
+            <div class="input-group">
               <label class="input-label">Deposit % Required</label>
               <input type="number" id="set-deposit-pct" placeholder="20" class="input" min="0" max="100">
             </div>
-            <div class="input-group" style="margin-top:12px">
+            <div class="input-group">
               <label class="input-label">Target Year to Buy</label>
-              <input type="number" id="set-target-year" placeholder="2027" class="input" min="2024" max="2040">
+              <input type="number" id="set-target-year" placeholder="2028" class="input" min="2025" max="2040">
             </div>
-            <button class="btn btn-primary" id="settings-save-btn" style="margin-top:16px">Save Goal</button>
+            <button class="btn btn-primary" id="save-goal-btn" style="margin-top:16px">Save Goal</button>
           </div>
 
-          <!-- DEPOSIT SUMMARY -->
-          <div class="card" id="settings-summary-card" style="display:none">
-            <div class="card-label" style="margin-bottom:16px">Deposit Summary</div>
-            <div class="stat-row">
-              <span class="card-label">Target Price</span>
-              <span class="mono" id="sum-price">NZD 0</span>
+          <div class="card">
+            <div style="font-size:16px;font-weight:700;color:var(--text);margin-bottom:4px">Fortnightly Allocation</div>
+            <div style="font-size:13px;color:var(--text-muted);margin-bottom:16px">What % of each gross pay goes to each account</div>
+
+            <div class="input-group">
+              <label class="input-label">Sharesies %</label>
+              <input type="number" id="set-sharesies-pct" placeholder="30" class="input" min="0" max="100">
             </div>
-            <div class="stat-row">
-              <span class="card-label">Deposit Required</span>
-              <span class="mono" id="sum-deposit">NZD 0</span>
+            <div class="input-group">
+              <label class="input-label">KiwiSaver voluntary top-up %</label>
+              <input type="number" id="set-ks-pct" placeholder="10" class="input" min="0" max="100">
             </div>
-            <div class="stat-row">
-              <span class="card-label">Shares</span>
-              <span class="mono" id="sum-shares">NZD 0</span>
+            <div class="input-group">
+              <label class="input-label">BNZ Term Deposit %</label>
+              <input type="number" id="set-term-pct" placeholder="20" class="input" min="0" max="100">
             </div>
-            <div class="stat-row">
-              <span class="card-label">KiwiSaver</span>
-              <span class="mono" id="sum-ks">NZD 0</span>
+
+            <div class="alloc-remainder" style="margin-top:16px">
+              <span class="alloc-remainder-label">Spending (remainder)</span>
+              <span class="alloc-remainder-val" id="set-spending-remainder">40%</span>
             </div>
-            <div class="stat-row">
-              <span class="card-label">Bank Savings</span>
-              <span class="mono" id="sum-bank">NZD 0</span>
+            <div class="alloc-warn" id="set-alloc-warn" style="display:none">
+              Allocations add up to more than 100%
             </div>
-            <div class="stat-row">
-              <span class="card-label">Total Saved</span>
-              <span class="mono accent" id="sum-saved">NZD 0</span>
-            </div>
-            <div class="stat-row">
-              <span class="card-label">Still Needed</span>
-              <span class="mono" id="sum-needed">NZD 0</span>
-            </div>
-            <div class="stat-row" style="border-top:1px solid var(--border);margin-top:4px;padding-top:12px">
-              <span class="card-label">Need to Save</span>
-              <div style="text-align:right">
-                <div class="mono accent" id="sum-per-week">—</div>
-                <div class="mono" style="font-size:12px;color:var(--text-muted);margin-top:2px" id="sum-per-month">—</div>
+
+            <button class="btn btn-primary" id="save-alloc-btn" style="margin-top:16px">Save Allocation</button>
+          </div>
+
+          <div class="card">
+            <div style="font-size:16px;font-weight:700;color:var(--text);margin-bottom:4px">KiwiSaver Payroll</div>
+            <div style="font-size:13px;color:var(--text-muted);margin-bottom:16px">Auto-deducted before you receive pay — used to show you the full picture</div>
+            <div class="form-row">
+              <div class="input-group" style="flex:1">
+                <label class="input-label">Your %</label>
+                <input type="number" id="set-ks-employee" placeholder="3" class="input" min="0" max="10">
+              </div>
+              <div class="input-group" style="flex:1">
+                <label class="input-label">Employer %</label>
+                <input type="number" id="set-ks-employer" placeholder="3" class="input" min="0" max="10">
               </div>
             </div>
-            <div class="stat-row">
-              <span class="card-label">On current allocation</span>
-              <span class="mono" id="sum-on-track" style="font-size:12px">—</span>
-            </div>
-          </div>
-
-          <!-- RECOMMENDATIONS -->
-          <div class="card">
-            <div class="card-label" style="margin-bottom:16px">Where to Put Your Money</div>
-            <div class="card-sub muted" style="margin-bottom:20px">NZ-specific guidance as of 2025. Rates change — verify before acting.</div>
-
-            <div class="rec-section">
-              <div class="rec-heading">KiwiSaver — Voluntary Top-ups</div>
-              <div class="rec-body">Voluntary contributions go in pre-tax and grow at your fund's return rate. For a first-home buyer with a 3–5 year horizon, a <strong>balanced or growth fund</strong> is appropriate. Top providers by long-run performance: <strong>Simplicity Growth</strong> (low 0.10% fee), <strong>Milford Active Growth</strong>, <strong>Generate Focused Growth</strong>. Voluntary contributions also count toward the $521.43 member tax credit threshold each year.</div>
-            </div>
-
-            <div class="rec-section">
-              <div class="rec-heading">High-Interest Savings</div>
-              <div class="rec-body">For money you need liquid and capital-guaranteed within 1–3 years. Best current NZ rates (mid-2025): <strong>Kiwibank Notice Saver</strong> ~5.25% p.a. (32-day notice), <strong>Heartland Bank Online</strong> ~5.10% p.a. (at-call), <strong>Rabobank PremiumSaver</strong> ~5.05% p.a. Keep the home deposit portion here — not in shares — to avoid sequence-of-returns risk near your purchase date.</div>
-            </div>
-
-            <div class="rec-section">
-              <div class="rec-heading">Shares Portfolio (Long-term)</div>
-              <div class="rec-body">For money with a 5+ year horizon. Low-cost index funds are the evidence-backed default: <strong>Simplicity NZ Share Fund</strong> or <strong>SuperLife World ETF</strong> for NZX; <strong>VOO / VTI</strong> (US) or <strong>VGS.AX</strong> (ASX) for international. Keep fees under 0.5%. Avoid stock-picking — even professionals underperform the index over 10+ year periods.</div>
-            </div>
-
-            <div class="rec-section">
-              <div class="rec-heading">Rule of Thumb for Your Situation</div>
-              <div class="rec-body">Money needed <strong>within 2 years</strong>: bank savings. Within <strong>2–5 years</strong>: mix of savings and conservative KiwiSaver. <strong>5+ years</strong>: growth-oriented shares. As your target year approaches, gradually shift shares allocation into savings to protect against a market dip right before purchase.</div>
-            </div>
-
-            <div class="rec-disclaimer">
-              This is general financial information, not personalised advice. Consider consulting a licensed NZ financial adviser (find one at <strong>sorted.org.nz</strong>) before making significant decisions.
-            </div>
+            <button class="btn btn-secondary" id="save-ks-btn" style="margin-top:16px">Save KiwiSaver</button>
           </div>
 
         </div>
@@ -556,34 +428,27 @@
 
     <!-- BOTTOM NAV -->
     <nav id="bottom-nav">
-      <button class="nav-item active" data-view="dashboard">
+      <button class="nav-item active" data-view="fortnight">
         <svg class="nav-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="3" width="7" height="7" rx="1"/>
-          <rect x="14" y="3" width="7" height="7" rx="1"/>
-          <rect x="3" y="14" width="7" height="7" rx="1"/>
-          <rect x="14" y="14" width="7" height="7" rx="1"/>
+          <rect x="3" y="4" width="18" height="18" rx="2"/>
+          <line x1="16" y1="2" x2="16" y2="6"/>
+          <line x1="8" y1="2" x2="8" y2="6"/>
+          <line x1="3" y1="10" x2="21" y2="10"/>
         </svg>
-        <span class="nav-label">Overview</span>
+        <span class="nav-label">Fortnight</span>
       </button>
-      <button class="nav-item" data-view="shares">
+      <button class="nav-item" data-view="goal">
         <svg class="nav-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>
-          <polyline points="16 7 22 7 22 13"/>
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+          <polyline points="9 22 9 12 15 12 15 22"/>
         </svg>
-        <span class="nav-label">Shares</span>
+        <span class="nav-label">Goal</span>
       </button>
-      <button class="nav-item" data-view="income">
+      <button class="nav-item" data-view="history">
         <svg class="nav-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="12" y1="1" x2="12" y2="23"/>
-          <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
         </svg>
-        <span class="nav-label">Income</span>
-      </button>
-      <button class="nav-item" data-view="kiwisaver">
-        <svg class="nav-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
-        </svg>
-        <span class="nav-label">KiwiSaver</span>
+        <span class="nav-label">History</span>
       </button>
       <button class="nav-item" data-view="settings">
         <svg class="nav-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -596,7 +461,6 @@
 
   </div>
 
-  <!-- TOAST -->
   <div id="toast" aria-live="polite"></div>
 
   <script src="app.js"></script>
@@ -606,9 +470,7 @@
         reg.addEventListener('updatefound', () => {
           const newWorker = reg.installing;
           newWorker.addEventListener('statechange', () => {
-            if (newWorker.state === 'activated') {
-              window.location.reload();
-            }
+            if (newWorker.state === 'activated') window.location.reload();
           });
         });
       });
