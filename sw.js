@@ -1,6 +1,6 @@
-const VERSION = 'v9';
+const VERSION = 'v10';
 const CACHE = 'homefund-' + VERSION;
-const ASSETS = ['/', '/index.html', '/styles.css', '/app.js'];
+const ASSETS = ['/HomeFund/', '/HomeFund/index.html', '/HomeFund/styles.css', '/HomeFund/app.js'];
 
 self.addEventListener('install', e => {
   e.waitUntil(
